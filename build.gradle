@@ -1,15 +1,29 @@
 plugins {
-    id("java")
+    id 'java'
+    id 'application'
 }
 
-group = "com.harpenterprises"
+group = "com.warpTech"
 version = "1.0-SNAPSHOT"
 
 repositories {
     mavenCentral()
 }
 
+java {
+    toolchain {
+        languageVersion.set(JavaLanguageVersion.of(17))
+    }
+}
+
+application {
+    mainClass.set("com.warpTech.collector.Main")
+}
+
 dependencies {
+    implementation 'org.jsoup:jsoup:1.18.3'
+    implementation 'com.google.code.gson:gson:2.13.2'
+
     testImplementation(platform("org.junit:junit-bom:6.0.0"))
     testImplementation("org.junit.jupiter:junit-jupiter")
     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
